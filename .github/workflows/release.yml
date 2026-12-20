@@ -1,0 +1,20 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+# Required by the pinned reusable workflow for the GitHub Release and its
+# keyless build attestation. Do not remove or broaden these permissions.
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    uses: mihailinl/AstraPlugins/.github/workflows/plugin-release.yml@468a9731577f28055cec8009411dce75bf52908c # plugin-release/v1
+    with:
+      plugin-dir: .
+      tag-prefix: "v"
+      linux-packages: ""

@@ -1,0 +1,33 @@
+[plugin]
+id = "ytmd-controller"
+name = "YouTube Music Desktop"
+version = "0.1.1"
+description = "Search YouTube Music and control YouTube Music Desktop App."
+author = "sskyl1n"
+license = "MIT"
+min_astra_version = "0.2.8"
+
+[entry]
+command = "python"
+args = ["-u", "-m", "src.plugin"]
+runtimes = ["python"]
+
+[capabilities]
+music_provider = true
+
+[config]
+# Configuration is intentionally limited to non-secret connection settings.
+# The Companion API token is stored in the operating-system credential store.
+schema = '''
+{
+  "type": "object",
+  "properties": {
+    "companion_url": {
+      "type": "string",
+      "title": "YTMD Companion API URL",
+      "default": "http://127.0.0.1:9863",
+      "description": "Usually http://127.0.0.1:9863"
+    }
+  }
+}
+'''
