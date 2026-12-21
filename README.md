@@ -1,4 +1,4 @@
-# YouTube Music Desktop — Astra plugin
+# YTM-Controller-For-Astra — Astra plugin
 
 A minimal `music_provider` plugin for Astra. It searches the public YouTube Music catalogue with `ytmusicapi`, sends selected tracks to YouTube Music Desktop App (YTMD), and reports YTMD playback state to Astra. There is no custom UI.
 
